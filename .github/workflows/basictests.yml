@@ -1,0 +1,26 @@
+name: Lab 9 Basic Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run validation tests
+        run: |
+          chmod +x validate-data.sh
+
+          test "$(./validate-data.sh "Alex" "0871234567")" = "PASS"
+
+          test "$(./validate-data.sh "ThisNameIsTooLong" "0871234567")" = "FAIL"
+
+          test "$(./validate-data.sh "Alex" "087123456789")" = "FAIL"
+
+          echo "All three tests passed."
